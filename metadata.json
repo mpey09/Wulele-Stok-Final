@@ -1,0 +1,6 @@
+{
+  "name": "WuleleStock",
+  "description": "Aplikasi kasir POS offline-first untuk toko spare part handphone dengan manajemen stok, cetak struk thermal, laporan laba rugi, dan multi-role.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,151 @@
+{
+  "entities": {
+    "UserShopProfile": {
+      "title": "UserShopProfile",
+      "description": "Authenticated user profile and WuleleStock shop settings (contains PII, strictly owner-only).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the shop owner" },
+        "displayName": { "type": "string", "description": "Owner display name" },
+        "email": { "type": "string", "description": "Google account email (PII)" },
+        "storeName": { "type": "string", "description": "Shop name printed on receipts" },
+        "storeAddress": { "type": "string", "description": "Shop street address (PII)" },
+        "storePhone": { "type": "string", "description": "Shop phone/WhatsApp number (PII)" },
+        "receiptFooter": { "type": "string", "description": "Footer message on thermal receipts" },
+        "defaultTaxEnabled": { "type": "boolean", "description": "Default PPN toggle" },
+        "defaultTaxRatePercent": { "type": "integer", "description": "Default PPN rate percentage (0-25)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "storeName", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Spare part product category owned by a user.",
+      "type": "object",
+      "properties": {
+        "localId": { "type": "integer", "description": "Room local ID mapping" },
+        "name": { "type": "string", "description": "Category display name" },
+        "iconKey": { "type": "string", "description": "Icon identifier" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["localId", "name", "iconKey", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Mobile spare part catalog item with HPP, sell price, stock, and barcode.",
+      "type": "object",
+      "properties": {
+        "localId": { "type": "integer", "description": "Room local ID mapping" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
+        "variant": { "type": "string" },
+        "categoryId": { "type": "integer" },
+        "costPriceHpp": { "type": "integer" },
+        "sellPrice": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "minStockAlert": { "type": "integer" },
+        "imageResName": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["localId", "name", "sku", "barcode", "categoryId", "costPriceHpp", "sellPrice", "stock", "minStockAlert", "active", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "POS sale transaction record with pricing, tax, payment method, and Kasbon status.",
+      "type": "object",
+      "properties": {
+        "localId": { "type": "integer" },
+        "invoiceNumber": { "type": "string" },
+        "timestampMillis": { "type": "integer" },
+        "subtotal": { "type": "integer" },
+        "itemDiscountTotal": { "type": "integer" },
+        "cartDiscountAmount": { "type": "integer" },
+        "taxRatePercent": { "type": "integer" },
+        "taxAmount": { "type": "integer" },
+        "grandTotal": { "type": "integer" },
+        "totalCostHpp": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["TUNAI", "QRIS", "DEBIT_KREDIT", "TRANSFER", "KASBON"] },
+        "paidAmount": { "type": "integer" },
+        "changeAmount": { "type": "integer" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "debtSettled": { "type": "boolean" },
+        "cashierName": { "type": "string" },
+        "cashierRole": { "type": "string", "enum": ["OWNER", "CASHIER"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["localId", "invoiceNumber", "timestampMillis", "subtotal", "grandTotal", "totalCostHpp", "paymentMethod", "debtSettled", "cashierName", "cashierRole", "createdAt", "updatedAt"]
+    },
+    "TransactionItem": {
+      "title": "TransactionItem",
+      "description": "Individual line item belonging to a POS transaction.",
+      "type": "object",
+      "properties": {
+        "localId": { "type": "integer" },
+        "transactionLocalId": { "type": "integer" },
+        "productId": { "type": "integer" },
+        "productName": { "type": "string" },
+        "variant": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "unitCostHpp": { "type": "integer" },
+        "unitSellPrice": { "type": "integer" },
+        "itemDiscountAmount": { "type": "integer" },
+        "lineTotal": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["localId", "transactionLocalId", "productId", "productName", "quantity", "unitCostHpp", "unitSellPrice", "lineTotal", "createdAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Audit log of stock in, stock out, sales, and adjustments.",
+      "type": "object",
+      "properties": {
+        "localId": { "type": "integer" },
+        "productId": { "type": "integer" },
+        "productName": { "type": "string" },
+        "type": { "type": "string", "enum": ["IN", "OUT", "SALE", "ADJUSTMENT"] },
+        "quantityChange": { "type": "integer" },
+        "stockBefore": { "type": "integer" },
+        "stockAfter": { "type": "integer" },
+        "note": { "type": "string" },
+        "timestampMillis": { "type": "integer" },
+        "actorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["localId", "productId", "productName", "type", "quantityChange", "stockBefore", "stockAfter", "timestampMillis", "actorName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserShopProfile" },
+      "description": "Authenticated user profile and shop configuration."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "User-scoped product categories."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "User-scoped mobile spare parts catalog."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User-scoped POS transactions."
+    },
+    "/users/{userId}/transactionItems/{itemId}": {
+      "schema": { "$ref": "#/entities/TransactionItem" },
+      "description": "User-scoped POS transaction line items."
+    },
+    "/users/{userId}/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "User-scoped inventory movement audit log."
+    }
+  }
+}
