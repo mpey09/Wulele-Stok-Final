@@ -6,3 +6,26 @@ plugins {
   alias(libs.plugins.secrets) apply false
   alias(libs.plugins.google.services) apply false
 }
+val defaultDebugKeystore = file("${System.getProperty("user.home")}/.android/debug.keystore")
+
+android {
+    signingConfigs {
+        getByName("debug") {
+            if (defaultDebugKeystore.exists()) {
+                storeFile = defaultDebugKeystore
+            }
+        }
+        create("debugConfig") {
+            storeFile = if (defaultDebugKeystore.exists()) defaultDebugKeystore else file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debugConfig")
+        }
+    }
+}
