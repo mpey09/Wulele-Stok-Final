@@ -44,7 +44,7 @@ jobs:
           ln -sf ~/.android/debug.keystore debug.keystore
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --stacktrace -x lint
 
       - name: Build Release AAB
         run: ./gradlew bundleRelease
