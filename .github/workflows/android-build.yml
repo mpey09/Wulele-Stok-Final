@@ -35,6 +35,26 @@ jobs:
           echo "$DEBUG_KEYSTORE_BASE64" | base64 --decode > debug.keystore
           ls -lh debug.keystore
 
+      - name: Generate temporary debug keystore
+    run: |
+      mkdir -p ~/.android
+      keytool -genkeypair -v \
+        -keystore ~/.android/debug.keystore \
+        -storepass android \
+        -alias androiddebugkey \
+        -keypass android \
+        -keyalg RSA -keysize 2048 -validity 10000 \
+        -dname "CN=Android Debug,O=Android,C=ID"
+
+
+      - name: Build Debug APK
+    run: ./gradlew assembleDebug
+
+     - name: Cleanup debug keystore
+    if: always()
+    run: rm -f ~/.android/debug.keystore debug.keystore
+    
+      
       - name: Build Debug APK
         run: ./gradlew assembleDebug
 
@@ -45,11 +65,11 @@ jobs:
           name: app-debug-apk
           path: app/build/outputs/apk/debug/*.apk
 
-      - name: Remove debug keystore
+     - name: Remove debug keystore
         if: always()
         run: rm -f debug.keystore
 
-      - name: Build Release AAB
+     - name: Build Release AAB
         run: ./gradlew bundleRelease
 
       - name: Sign Release AAB (optional)
